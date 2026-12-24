@@ -14,11 +14,17 @@
 .detail .project-intro-copy p:not(.eyebrow), .detail .cnc-narrative .case-section p {color:var(--ink);}
 
 .detail .cnc-narrative .case-section .emp-team-photo{max-width:100%;}
-</style></head>
+</style><link rel="stylesheet" href="mobile-nav.css"/>
+<script defer src="mobile-nav.js"></script>
+</head>
 <body><header class="nav">
 <div class="nav-inner">
 <a class="brand" href="index.html#top">SHAE <span>ROOZING</span></a>
-<nav aria-label="Primary navigation" class="links">
+<button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+</button>
+<nav id="primary-nav" aria-label="Primary navigation" class="links">
 <a href="index.html#about">About</a>
 <a href="index.html#engineering">Engineering</a>
 <a href="index.html#internship">Industry</a>
