@@ -1,0 +1,38 @@
+/* Right-floated cover; narrative wraps below it at full width. */
+.detail .project-intro{display:flow-root;padding:0;margin:0 0 38px;}
+.detail .project-cover{float:right;width:calc((100% - clamp(24px,3.3vw,48px))/2);margin:0 0 18px clamp(24px,3.3vw,48px);padding:0;min-width:0;border:0;background:transparent;box-shadow:none;}
+.detail .project-cover a{display:block;}
+.detail .project-cover img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border:0;border-radius:0;box-shadow:none;}
+.detail .project-cover figcaption{font-size:.95rem;color:var(--muted);margin-top:10px;}
+.detail .project-intro-copy{display:contents;}
+.detail .project-intro-copy .eyebrow{margin:0 0 10px;font-size:.78rem;line-height:1.5;display:block;}
+.detail .project-intro-copy h1{font-size:clamp(2rem,3.6vw,3.35rem);line-height:1.1;margin:0 0 20px;overflow-wrap:break-word;}
+.detail .project-intro-copy p:not(.eyebrow){font-size:1.04rem;line-height:1.75;margin:0 0 18px;max-width:none;}
+.detail .project-intro-copy p:last-child{margin-bottom:0;}
+.detail .case-grid{display:block;}
+.detail .case-grid article{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 22px;}
+.detail .plain-role-history{padding:0;margin:0 0 34px;}
+.detail .plain-role-history > div > div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;}
+@media(max-width:760px){.detail .project-cover{float:none;width:100%;margin:0 0 24px;}.detail .project-intro-copy h1{font-size:clamp(2rem,7vw,3rem);}}
+
+/* Independent full-width white introduction; original cream gallery area. */
+.detail:has(> .project-intro){max-width:none;width:100%;margin:0;padding:0;}
+.detail > .project-intro{display:flow-root;background:#fff;margin:0;padding:55px max(24px, calc((100% - 1132px)/2)) 38px;}
+.detail > .project-body-content{display:flow-root;max-width:1180px;margin:0 auto;padding:0 24px 55px;}
+.detail .project-intro-copy .eyebrow{color:var(--yellow);font-weight:800;letter-spacing:.12em;}
+.detail .project-intro-copy h1{color:var(--ink);}
+.detail .project-intro-copy p:not(.eyebrow){color:var(--muted);}
+.detail .project-cover img{border:3px solid var(--forest);}
+.detail .project-cover figcaption{color:#89709b;font-style:italic;text-align:center;}
+.detail .cnc-narrative .case-section h2,
+.detail .plain-role-history h2{font-size:clamp(1.45rem,2.5vw,1.9rem);line-height:1.2;color:var(--ink);margin:0 0 15px;}
+.detail .cnc-narrative .case-section h3{font-size:1.12rem;color:var(--ink);margin:24px 0 8px;}
+.detail .cnc-narrative .case-section p{color:var(--muted);font-size:1.04rem;line-height:1.75;margin:0 0 16px;}
+.detail .cnc-narrative .case-table{border-radius:0;box-shadow:none;}
+.detail .cnc-narrative .case-note{font-size:.9rem;}
+
+/* Compact CNC sections: override inherited page-wide section padding. */
+.detail .cnc-narrative .case-section{padding:0;margin:22px 0 28px;}
+.detail .cnc-narrative .case-section .source-figure{margin:16px 0 20px;}
+.detail .cnc-narrative .case-section .emp-team-photo{max-width:calc((100% - 24px)/2);margin:18px 0 0;}
+@media(max-width:600px){.detail .cnc-narrative .case-section .emp-team-photo{max-width:100%;}}

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Shae Roozing — Mechanical Engineering Portfolio" name="description"/>
+<title>Shae Roozing | Mechanical Engineering Portfolio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --forest: #200D27;
+      --forest-2: #8B7A57;
+      --cream: #F3CA97;
+      --paper: #F8E1C0;
+      --orange: #E57025;
+      --yellow: #F58F32;
+      --blue: #906059;
+      --plum: #542F4D;
+      --ink: #200D27;
+      --muted: #724F59;
+      --line: rgba(32,13,39,.16);
+      --shadow: 0 18px 50px rgba(32,13,39,.10);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: var(--plum);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .brand, .nav .links a { color: #F8E1C0; }
+    .nav .brand span { color: var(--yellow); }
+    .nav-inner {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 72px;
+      padding: 0 clamp(28px, 4vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: -.03em;
+      font-size: 1.05rem;
+    }
+    .brand span { color: var(--orange); }
+    .links { display: flex; gap: 26px; font-size: .95rem; font-weight: 650; }
+    .links a { opacity: .82; }
+    .links a:hover { opacity: 1; color: var(--yellow); }
+
+    .hero {
+      max-width: min(1380px, 92vw);
+      margin: 28px auto 0;
+      padding: 0 22px 40px;
+    }
+
+    .hero { position: relative; }
+    .hero-signal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 100vw;
+      height: 180px;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+      overflow: visible;
+      opacity: .9;
+    }
+    .hero-signal svg {
+      width: 200%;
+      height: 100%;
+      overflow: visible;
+      animation: signalTravel 12s linear infinite;
+    }
+    .hero-signal .signal-base {
+      fill: none;
+      stroke: var(--orange);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      opacity: .32;
+    }
+    .hero-signal .signal-wave {
+      fill: none;
+      stroke: var(--yellow);
+      stroke-width: 6.5;
+      stroke-linecap: round;
+      stroke-dasharray: 10 16;
+      animation: signalMove 7s linear infinite;
+    }
+    .hero-signal .signal-green {
+      fill: none;
+      stroke: var(--forest-2);
+      stroke-width: 6.5;
+      stroke-linecap: round;
+      stroke-dasharray: 12 18;
+      opacity: .92;
+      animation: signalMove 8.5s linear infinite reverse;
+    }
+    .hero-signal .signal-wave-soft {
+      fill: none;
+      stroke: var(--cream);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-dasharray: 5 22;
+      opacity: .38;
+      animation: signalMove 11s linear infinite reverse;
+    }
+    @keyframes signalTravel {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .hero-card {
+      min-height: calc(100vh - 128px);
+      border-radius: 30px;
+      overflow: visible;
+      position: relative;
+      background-color: var(--forest);
+      background-image: radial-gradient(circle, rgba(243,202,151,.24) 1px, transparent 1.1px);
+      background-size: 25px 25px;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0 0 0 52%;
+      overflow: hidden;
+      border-radius: 30px;
+    }
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(32,13,39,.98) 0%, rgba(32,13,39,.88) 24%, rgba(32,13,39,.06) 68%);
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      min-height: calc(100vh - 128px);
+      width: 64%;
+      padding: 72px clamp(28px, 6vw, 76px);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--yellow);
+    }
+    h1 {
+      font-family: "Manrope", Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: clamp(4.8rem, 9.2vw, 9rem);
+      line-height: .88;
+      letter-spacing: -.055em;
+      margin: 0 0 22px;
+      max-width: 670px;
+      font-weight: 500;
+    }
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.7vw, 1.32rem);
+      max-width: 600px;
+      color: rgba(248,225,192,.88);
+      margin: 0 0 26px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,.12); }
+    .btn.primary { background: var(--yellow); color: var(--ink); }
+    .btn.secondary { background: rgba(248,225,192,.14); color: white; border: 1px solid rgba(243,202,151,.28); }
+
+    section { padding: 90px 22px; position: relative; overflow: hidden; scroll-margin-top: 72px; }
+    .section-inner { max-width: var(--max); margin: auto; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .section-kicker { text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 900; color: var(--orange); }
+    h2 { font-family: "Manrope", Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 500; letter-spacing: -.04em; font-size: clamp(2.5rem, 4.4vw, 4.5rem); line-height: .95; margin: 5px 0 0; }
+    .section-note { max-width: 520px; color: var(--muted); margin: 0; }
+
+    #about {
+       min-height: calc(100vh - 72px);
+       display: flex;
+       align-items: center;
+      background: var(--orange);
+      color: #F8E1C0;
+      padding-top: 56px;
+      padding-bottom: 58px;
+    }
+    #about::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .16;
+      background:
+        radial-gradient(circle at 15% 20%, transparent 0 55px, rgba(243,202,151,.72) 56px 57px, transparent 58px),
+        radial-gradient(circle at 18% 28%, transparent 0 95px, rgba(255,255,255,.4) 96px 97px, transparent 98px),
+        radial-gradient(circle at 84% 78%, transparent 0 80px, rgba(255,255,255,.5) 81px 82px, transparent 83px);
+      pointer-events: none;
+    }
+    #about .section-inner { position: relative; z-index: 2; width: 100%; }
+    #about .section-kicker { color: #F58F32; }
+    #about .section-note { color: rgba(248,225,192,.84); }
+    #about h2 { color: var(--ink); }
+    .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 20px; align-items: stretch; }
+    .about-content { display: flex; flex-direction: column; gap: 16px; }
+    .about-content h2 { font-size: clamp(2.25rem, 3.6vw, 3.8rem); margin: 0; }
+    .about-content .about-card { flex: 1; }
+    .about-card, .contact-card {
+      background: rgba(255,245,228,.96);
+      border: 1px solid rgba(243,202,151,.22);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: 0 10px 30px rgba(86,37,11,.10);
+    }
+    #about .about-card { color: var(--ink); }
+    .about-card p { margin: 0 0 12px; font-size: .96rem; line-height: 1.45; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 18px; }
+    .stat { padding: 13px 12px; border-radius: 13px; background: var(--cream); border: 1px solid rgba(32,13,39,.08); }
+    .stat strong { display: block; font-size: 1.05rem; line-height: 1.1; margin-bottom: 5px; }
+    .stat small { display: block; color: var(--forest-2); font-size: .72rem; line-height: 1.25; font-weight: 800; }
+    .about-photo { min-height: 100%; border-radius: var(--radius); overflow: hidden; position: relative; background: var(--blue); border: 3px solid rgba(243,202,151,.72); }
+    .about-photo img { min-height: 300px; }
+    .about-photo .tag { position: absolute; left: 18px; bottom: 18px; background: rgba(255,253,248,.9); padding: 10px 14px; border-radius: 999px; font-weight: 800; font-size: .85rem; }
+
+    .projects {
+      background-color: var(--cream);
+      background-image: radial-gradient(circle, rgba(84,47,77,.20) 1px, transparent 1.1px);
+      background-size: 25px 25px;
+      color: var(--ink);
+    }
+    /* Keep the engineering section clean at the transition into industry experience. */
+    .projects::before { display: none; }
+    .projects .section-note { color: var(--muted); }
+    .projects .section-kicker { color: var(--orange); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      min-height: 290px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 3px solid var(--forest);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .project:hover { transform: translateY(-3px); background: var(--plum); box-shadow: 0 14px 30px rgba(32,13,39,.16); color: var(--cream); }
+    .project:hover h3, .project:hover p, .project:hover .project-meta, .project:hover .arrow { color: var(--cream); }
+    .project:hover .pill { background: var(--cream); color: var(--plum); }
+    .project-img { min-height: 100%; }
+    .project-body { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .project-meta { font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; color: var(--yellow); font-weight: 800; }
+    .project h3 { margin: 8px 0 10px; font-family: "Manrope", Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1.65rem; line-height: 1; font-weight: 500; }
+    .project p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .project-footer { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pill { font-size: .75rem; font-weight: 800; background: rgba(144,96,89,.16); color: var(--blue); padding: 6px 9px; border-radius: 999px; }
+    .arrow { font-size: 1.4rem; }
+
+    #internship { background: var(--blue); color: white; }
+    #internship .section-kicker { color: var(--yellow); }
+    #internship h2 { color: var(--paper); }
+    #internship .section-note { color: rgba(248,225,192,.84); }
+    #internship::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .14;
+      background:
+        radial-gradient(circle at 80% 50%, rgba(255,255,255,.20), transparent 42%),
+        repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.20) 22px 24px, transparent 24px 46px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    #internship .section-inner { position: relative; z-index: 2; }
+    .internship-grid { display: grid; gap: 14px; position: relative; z-index: 2; }
+    /* Independently scrollable industry experience list. */
+    .internship-grid { max-height: 540px; overflow-y: auto; overflow-x: hidden; padding: 4px 12px 8px 4px; scrollbar-width: thin; scrollbar-color: #79558F transparent; }
+    .internship-grid:hover { scrollbar-color: #D97724 transparent; }
+    .internship-grid::-webkit-scrollbar { width: 8px; }
+    .internship-grid::-webkit-scrollbar-thumb { background: #79558F; border-radius: 8px; }
+    .internship-grid::-webkit-scrollbar-thumb:hover { background: #D97724; }
+    .internship-grid:focus-visible { outline: 2px solid #79558F; outline-offset: 4px; }
+    @media (max-width: 600px) { .internship-grid { max-height: min(540px, 70svh); padding-right: 8px; } }
+
+    .intern {
+      display: grid;
+      grid-template-columns: 170px 1fr auto;
+      gap: 24px;
+      align-items: center;
+      background: rgba(255,253,248,.96);
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(32,13,39,.12);
+    }
+    .intern-logo { width: 170px; height: 110px; border-radius: 14px; overflow: hidden; background: var(--cream); }
+    .intern-logo img { object-fit: contain; padding: 12px; }
+    .intern h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--forest); }
+    .intern .intern-role { color: #79558F; font-weight: 750; margin: 0; }
+    .intern p { margin: 7px 0 0; color: var(--muted); }
+    .intern .date { color: #D97724; }
+    .date { font-size: .82rem; font-weight: 850; white-space: nowrap; color: var(--forest-2); }
+
+    .contact { background: var(--yellow); }
+    .contact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background: repeating-radial-gradient(ellipse at 35% 70%, transparent 0 28px, rgba(40,72,58,.42) 29px 30px, transparent 31px 55px);
+      pointer-events: none;
+    }
+    .contact-card { display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; background: rgba(248,225,192,.84); color: var(--ink); border: 1px solid rgba(40,72,58,.16); position: relative; z-index: 2; }
+    .contact-card h2 { color: var(--forest); }
+    .contact-card p { color: rgba(32,13,39,.78); max-width: 620px; }
+    .contact-card .section-kicker { color: var(--forest-2); }
+    .contact-links { display: grid; gap: 10px; align-content: center; }
+    .contact-links a { padding: 15px 18px; border: 1px solid rgba(32,13,39,.18); border-radius: 14px; background: rgba(255,255,255,.42); font-weight: 750; }
+    .contact-links a:hover { background: rgba(255,255,255,.7); }
+
+    .forest {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 125px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tree {
+      position: absolute;
+      bottom: 0;
+      width: 7px;
+      height: 34px;
+      background: #200D27;
+      border-radius: 3px 3px 1px 1px;
+      opacity: .96;
+      transform-origin: bottom center;
+    }
+    .tree::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 15px;
+      width: 58px;
+      height: 58px;
+      transform: translateX(-50%);
+      background: var(--forest);
+      clip-path: polygon(50% 0%, 82% 38%, 70% 38%, 92% 70%, 67% 70%, 84% 100%, 16% 100%, 33% 70%, 8% 70%, 30% 38%, 18% 38%);
+    }
+    .tree::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 38px;
+      width: 44px;
+      height: 44px;
+      transform: translateX(-50%);
+      background: #8B7A57;
+      clip-path: polygon(50% 0%, 82% 38%, 70% 38%, 92% 70%, 67% 70%, 84% 100%, 16% 100%, 33% 70%, 8% 70%, 30% 38%, 18% 38%);
+    }
+    .tree.tall { transform: scale(1.35); transform-origin: bottom center; }
+    .tree.blue { background: #200D27; }
+    .tree.blue::before { background: #200D27; }
+    .tree.blue::after { background: #8B7A57; }
+
+    .mountains {
+      position: absolute; left: 0; right: 0; bottom: -2px; height: 118px;
+      pointer-events: none; z-index: 1; overflow: hidden;
+    }
+    .mountain {
+      position: absolute; bottom: 0; width: 230px; height: 105px;
+      background: var(--forest); opacity: .94;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+    .mountain::after {
+      content: ""; position: absolute; left: 50%; top: 0; width: 92px; height: 46px;
+      transform: translateX(-50%); background: rgba(243,202,151,.88);
+      clip-path: polygon(50% 0, 100% 100%, 72% 77%, 58% 91%, 43% 67%, 29% 82%, 0 100%);
+    }
+    .mountain.small { width: 180px; height: 78px; opacity: .72; }
+    .mountain.blue { background: var(--blue); opacity: .68; }
+    footer { padding: 28px 22px 44px; text-align: center; color: rgba(248,225,192,.84); font-size: .84rem; background: var(--forest); }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 50;
+      display: none; place-items: center; padding: 22px;
+      background: rgba(32,13,39,.78);
+      backdrop-filter: blur(8px);
+    }
+    .modal.open { display: grid; }
+    .modal-card { width: min(920px, 100%); max-height: 88vh; overflow: auto; background: var(--paper); border-radius: 24px; padding: 26px; position: relative; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--cream); font-size: 1.2rem; cursor: pointer; }
+    .modal-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; margin-top: 12px; }
+    .modal-main-img { height: 360px; border-radius: 16px; overflow: hidden; background: var(--cream); }
+    .modal-copy h3 { font-family: "Manrope", Inter, ui-sans-serif, system-ui, sans-serif; font-size: 2.4rem; line-height: .95; margin: 0 0 8px; }
+    .modal-copy .meta { color: var(--orange); font-weight: 850; text-transform: uppercase; font-size: .75rem; letter-spacing: .12em; }
+    .modal-copy p { color: var(--muted); }
+    .modal-copy ul { padding-left: 18px; color: var(--muted); }
+    .modal-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .modal-gallery div { height: 96px; border-radius: 10px; overflow: hidden; }
+
+    @media (max-width: 900px) {
+      .hero-photo { inset: 0; }
+      .hero-photo::after { background: linear-gradient(90deg, rgba(32,13,39,.96), rgba(32,13,39,.62)); }
+      .hero-copy { width: 100%; min-height: 500px; }
+      .about-grid, .contact-card, .modal-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .intern { grid-template-columns: 120px 1fr; }
+      .date { grid-column: 2; }
+      .intern-logo { width: 120px; height: 90px; }
+    }
+    @media (max-width: 640px) {
+      .links { gap: 12px; font-size: .83rem; }
+      .brand { display: none; }
+      .hero { margin-top: 14px; padding-bottom: 44px; }
+      section { padding: 66px 16px; }
+      .section-head { display: block; }
+      .section-note { margin-top: 14px; }
+      .project { grid-template-columns: 1fr; }
+      .project-img { height: 210px; }
+      .intern { grid-template-columns: 1fr; }
+      .date { grid-column: auto; }
+      .intern-logo { width: 100%; height: 150px; }
+      .stats { grid-template-columns: 1fr; }
+    }
+
+    /* Architectural navbar — refined */
+    .nav { background: var(--forest); border-bottom: 3px solid var(--orange); backdrop-filter: none; }
+    .nav-inner { min-height: 66px; }
+    .nav .brand, .nav .links a { color: #F8E1C0; font-weight: 400; }
+    .nav .brand span { color: var(--orange); font-weight: 400; }
+    .brand { font-weight: 400; }
+    .links { gap: 0; font-size: .74rem; font-weight: 400; text-transform: uppercase; letter-spacing: .09em; }
+    .nav .links a { opacity: .78; padding: 7px 16px; border-left: 1px solid rgba(248,225,192,.20); }
+    .nav .links a:last-child { border-right: 1px solid rgba(248,225,192,.20); }
+    .nav .links a:hover { opacity: 1; color: var(--orange); }
+
+    /* Full-width animated engineering signal crossing the hero card */
+    .hero-signal {
+      position: absolute;
+      left: 50%;
+      top: 68%;
+      width: 100vw;
+      height: 220px;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      overflow: visible;
+      pointer-events: none;
+      opacity: .95;
+    }
+    .hero-signal svg { width: 200%; height: 100%; animation: signalTravel 14s linear infinite; will-change: transform; overflow: visible; }
+    .hero-signal .signal-base { stroke-width: 4.5; }
+    .hero-signal .signal-wave { stroke-width: 8.5; }
+    .hero-signal .signal-green { stroke-width: 8.5; transform-box: fill-box; transform-origin: center; transform: scaleY(-1); }
+    .hero-signal .signal-wave-soft { stroke-width: 2.5; }
+    .hero-copy, .hero-copy h1 { position: relative; z-index: 6; }
+        .hero { position: relative; max-width: none !important; width: 100%; }
+    .hero-card { width: min(1480px, 94vw); margin-left: auto; margin-right: auto; }
+    @media (prefers-reduced-motion: reduce) { .hero-signal svg { animation: none; } }
+  
+    #play { background: var(--forest); color: var(--paper); }
+    #play h2 { color: var(--paper); }
+    #play .section-kicker { color: var(--yellow); }
+  
+    .contact-rocket { position:absolute; right:clamp(4px, 1.4vw, 28px); bottom:0; width:clamp(135px, 17vw, 285px); height:auto; z-index:1; pointer-events:none; opacity:.82; }
+    .contact-rocket .rocket-flame { transform-origin: 120px 164px; animation: contact-flame .65s ease-in-out infinite alternate; }
+    @keyframes contact-flame { from { transform:scaleY(.88); } to { transform:scaleY(1.08); } }
+    @media(max-width:700px) { #contact { padding-bottom:110px; } .contact-rocket { width:145px; right:4px; opacity:.7; } }
+    @media(prefers-reduced-motion:reduce) { .contact-rocket .rocket-flame { animation:none; } }
+
+</style>
+<link rel="stylesheet" href="site-theme.css"/><style>.explore-choice{margin:0 0 26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.explore-choice button{font:inherit;font-weight:700;padding:14px 22px;border:1px solid #28483a;background:transparent;color:#28483a;border-radius:8px;cursor:pointer}.explore-choice button[aria-pressed=true]{background:#28483a;color:#f8e1c0}.explore-choice p{flex-basis:100%;margin:0;color:var(--muted)}[hidden]{display:none!important}@media(max-width:640px){}</style><style>.explore-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px}.explore-choice .choice-label{grid-column:1/-1;letter-spacing:.15em;font-size:.75rem;font-weight:700}.explore-choice button{text-align:left;border:2px solid #542f4d;color:#200d27;background:#f8e1c0;padding:22px;border-radius:14px}.explore-choice button[aria-pressed=true]{background:#542f4d;color:#f8e1c0}.explore-choice strong,.explore-choice span{display:block}.explore-choice strong{font-size:1.2rem}.explore-choice span{font-size:.9rem;font-weight:400;margin-top:8px}@media(max-width:640px){.explore-choice{grid-template-columns:1fr}}</style><style>.explore-choice{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}.explore-choice button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;height:100%;min-width:0;padding:22px}.explore-choice button span{margin:0}.explore-choice button .choice-time{margin-top:auto;padding-top:8px;font-weight:600;font-size:.85rem}.explore-choice .choice-icon{width:28px;height:28px;flex:none;margin-bottom:4px}@media(max-width:700px){.explore-choice{grid-template-columns:1fr}}</style><style>.project.upcoming{cursor:default}.project.upcoming:hover{transform:none;background:var(--paper);color:var(--ink);box-shadow:none}.project.upcoming:hover h3,.project.upcoming:hover p,.project.upcoming:hover .project-meta{color:var(--ink)}.project.upcoming .project-img{background:#200d27;display:grid;place-items:center}.project.upcoming .project-img img{object-fit:contain;max-height:230px;padding:22px}.coming-soon{font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap}</style><style>#internship .intern{grid-template-columns:170px minmax(0,1fr);align-items:start;cursor:default}#internship .intern .date{margin-top:5px;white-space:normal}#internship .industry-project-links{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:13px;font-size:.85rem}#internship .industry-project-links span{font-weight:700;color:var(--muted)}#internship .industry-project-links a{text-decoration:underline;text-underline-offset:3px;color:var(--forest);font-weight:700}@media(max-width:800px){#internship .intern{grid-template-columns:120px minmax(0,1fr)}}@media(max-width:540px){#internship .intern{grid-template-columns:1fr}}</style><style>#internship .intern-logo{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px}#internship .intern-logo img{display:block;width:100%;height:100%;object-fit:contain;padding:12px;box-sizing:border-box}</style><style>#personal .section-head{margin-bottom:0}#personal h2 a{color:inherit;text-decoration:none}#personal h2 a:hover,#personal h2 a:focus-visible{color:var(--orange)}@media(max-width:850px){.nav .links{flex-wrap:wrap;justify-content:flex-end}.nav .links a{padding:7px 9px}}</style><style>#personal .personal-blurb{margin-top:12px;max-width:none}#personal .personal-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#personal .personal-preview a{display:block;min-width:0;border:2px solid #200d27;overflow:hidden}#personal .personal-preview img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#200d27}#personal .personal-preview a:hover,#personal .personal-preview a:focus-visible{border-color:var(--orange)}@media(max-width:640px){#personal .personal-preview{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.explore-choice #spaceChoice[aria-pressed="false"] { background: #F58F32; color: #200D27; }
+</style><style>
+#personal { background: repeating-linear-gradient(to right, rgba(114,79,89,0.075) 0, rgba(114,79,89,0.075) 1px, transparent 1px, transparent 32px), #fff; }
+#personal .section-head { margin-bottom: 20px; }
+#personal .personal-blurb { font-size: 1.2rem; font-weight: 700; color: #89709b; line-height: 1.4; }
+#personal .personal-preview { display: flex; flex-wrap: wrap; gap: 14px; }
+#personal .personal-preview a { display: flex; flex: var(--preview-ratio) 1 0; min-width: 0; border-radius: 20px; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+#personal .personal-preview a:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(32,13,39,.16); }
+#personal .personal-preview img { width: 100%; height: auto; aspect-ratio: var(--preview-ratio); object-fit: contain; }
+@media (max-width: 700px) { #personal .personal-preview { gap: 10px; } #personal .personal-preview a { flex-basis: calc((100% - 10px)/2); flex-grow: 1; } #personal .personal-preview img { aspect-ratio: 4/3; object-fit: contain; } }
+</style>
+<style>@media(max-width:700px){.nav .nav-inner{height:auto;flex-wrap:wrap;justify-content:center}.nav .links{min-width:0;flex-wrap:wrap;justify-content:center}.nav .links a{padding:10px 9px}}</style>
+<style>
+.hero-card { background-color:#200d27; }
+.hero-slideshow .hero-slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 900ms ease; }
+.hero-slideshow .hero-slide.active { opacity:1; }
+.hero-slideshow::after { z-index:1; background:linear-gradient(90deg,#200d27 0%,rgba(32,13,39,.88) 20%,rgba(32,13,39,.04) 75%); }
+#about .about-photo { width:100%; max-width:520px; aspect-ratio:1; min-height:0; height:auto; border-radius:50%; align-self:center; justify-self:center; }
+#about .about-photo img { width:100%; height:100%; min-height:0; object-fit:cover; }
+.project.upcoming .project-img { background:#f8e1c0; }
+.project.upcoming .project-img img { padding:12px; }
+@media(max-width:900px){.hero-slideshow::after {background:linear-gradient(90deg,rgba(32,13,39,.98),rgba(32,13,39,.66) 65%,rgba(32,13,39,.40));} #about .about-photo {max-width:min(420px,85vw);} }
+@media(prefers-reduced-motion:reduce){.hero-slideshow .hero-slide{transition:none;}}
+</style></head>
+<body>
+<header class="nav">
+<div class="nav-inner">
+<a class="brand" href="#top">SHAE <span>ROOZING</span></a>
+<nav aria-label="Primary navigation" class="links">
+<a href="#about">About</a>
+<a href="#engineering">Engineering</a>
+<a href="#internship">Industry</a>
+<a href="personal.html">Personal</a>
+<a href="#contact">Contact</a>
+<a href="#play">Play</a></nav>
+</div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="hero-card">
+<div class="hero-photo hero-slideshow" aria-hidden="true">
+<img class="hero-slide active" alt="" src="assets/hero-forest.webp" style="object-position:65% 55%"/>
+<img class="hero-slide" alt="" src="assets/hero-testing.webp" style="object-position:50% 45%"/>
+<img class="hero-slide" alt="" src="assets/hero-dunes.webp" style="object-position:65% 55%"/>
+<img class="hero-slide" alt="" src="assets/hero-ppe.webp" style="object-position:50% 45%"/>
+</div>
+<div aria-hidden="true" class="hero-signal">
+<svg preserveaspectratio="none" viewbox="0 0 1600 180">
+<path class="signal-base" d="M-40 92 C120 92 145 30 285 30 S435 150 575 150 S725 42 865 42 S1015 138 1155 138 S1305 52 1460 52 S1585 106 1640 106"></path>
+<path class="signal-wave" d="M-40 92 C120 92 145 30 285 30 S435 150 575 150 S725 42 865 42 S1015 138 1155 138 S1305 52 1460 52 S1585 106 1640 106"></path>
+<path class="signal-green" d="M-40 118 C105 118 165 58 300 58 S445 172 585 172 S735 68 875 68 S1025 160 1165 160 S1315 78 1470 78 S1590 132 1640 132"></path>
+<path class="signal-wave-soft" d="M-40 105 C120 105 145 48 285 48 S435 162 575 162 S725 58 865 58 S1015 150 1155 150 S1305 68 1460 68 S1585 118 1640 118"></path>
+<g aria-hidden="true" transform="translate(1600 0)">
+<path class="signal-base" d="M-40 92 C120 92 145 30 285 30 S435 150 575 150 S725 42 865 42 S1015 138 1155 138 S1305 52 1460 52 S1585 106 1640 106"></path>
+<path class="signal-wave" d="M-40 92 C120 92 145 30 285 30 S435 150 575 150 S725 42 865 42 S1015 138 1155 138 S1305 52 1460 52 S1585 106 1640 106"></path>
+<path class="signal-green" d="M-40 118 C105 118 165 58 300 58 S445 172 585 172 S735 68 875 68 S1025 160 1165 160 S1315 78 1470 78 S1590 132 1640 132"></path>
+<path class="signal-wave-soft" d="M-40 105 C120 105 145 48 285 48 S435 162 575 162 S725 58 865 58 S1015 150 1155 150 S1305 68 1460 68 S1585 118 1640 118"></path>
+</g>
+</svg>
+</div>
+<div class="hero-copy">
+<div class="eyebrow">B.S. Mechanical Engineering</div>
+<h1>Shae<br/>Roozing</h1>
+<p class="hero-sub">PORTFOLIO — <span data-current-year>2026</span></p>
+<div class="cta-row">
+<a class="btn primary" href="#engineering">Explore Engineering</a>
+<a class="btn secondary" href="#contact">Get in Touch</a>
+</div>
+</div>
+</div>
+</section>
+<section id="about">
+<div class="section-inner">
+<div class="about-grid">
+<div class="about-photo">
+<img alt="Shae Roozing on the University of Colorado Boulder campus" src="assets/about-shae.webp" style="object-position:50% 62%"/>
+</div>
+<div class="about-content">
+<h2>About Me</h2>
+<article class="about-card">
+<p><strong>Hi! I'm Shae</strong>, a Mechanical Engineering student at the University of Colorado Boulder with a minor in Computer Science. Ever since I was young, I have been captivated by the aerospace industry. My dream of becoming an astronaut eventually evolved into a career in engineering. Today, I am still passionate about contributing to the space industry, in addition to solving complex engineering problems, bridging the gap between design and manufacturing, and innovating in a thoughtful, ethical way.</p>
+<p>This portfolio highlights projects that move from an engineering problem into CAD, analysis, prototyping, manufacturing, testing, and iteration. You will also find professional experiences and personal projects. I am excited to graduate this May and am looking forward to the next opportunity! Thanks for taking the time to learn about my experiences!</p>
+<div class="stats">
+<div class="stat"><strong>SolidWorks / CAD</strong><small>3+ years · CSWA Certified</small></div>
+<div class="stat"><strong>CNC Machining</strong><small>1 year</small></div>
+<div class="stat"><strong>Additive Manufacturing</strong><small>3 years</small></div>
+<div class="stat"><strong>MATLAB</strong><small>3+ years</small></div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section class="projects" id="engineering">
+<div class="section-inner">
+<div class="section-head">
+<div>
+<h2>Engineering Projects</h2>
+</div>
+</div>
+<div class="explore-choice"><p class="choice-label">CHOOSE YOUR EXPERIENCE</p><button aria-pressed="true" id="galleryChoice"><svg aria-hidden="true" class="choice-icon" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg><strong>Browse Portfolio</strong><span>View all engineering projects directly.</span></button><button aria-pressed="false" id="spaceChoice"><svg aria-hidden="true" class="choice-icon" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 3c-4 3-6 8-5 13h10c1-5-1-10-5-13Z M7 12l-4 5v3l5-4 M17 12l4 5v3l-5-4 M10 19l2 3 2-3"></path><circle cx="12" cy="10" r="2"></circle></svg><strong>Play Space Explorer Game</strong><span>Pilot a rocket through asteroid mazes and discover ten stations.</span><span class="choice-time">Estimated play time: 5 minutes. Exit any time.</span></button></div><div hidden="" id="spacePanel"><iframe id="spaceFrame" loading="lazy" style="display:block;width:100%;height:815px;border:0;border-radius:16px" title="Space explorer"></iframe></div><div class="project-grid" id="projectGrid"><article class="project upcoming"><div class="project-img"><img alt="Sit Right CAD assembly rendering" src="assets/sit-right-cover.webp"/></div><div class="project-body"><div><div class="project-meta">Aug 2026 — May 2027</div><h3>Sit Right</h3><p>An ongoing senior design capstone focused on developing an adaptive inflatable seat that encourages postural shifts and reduces prolonged static loading. Responsibilities as Manufacturing Engineer include electronics, injection molding design, textile and software integration, and product reliability.</p></div><div class="project-footer"><span class="pill">Manufacturing · Product Design</span><span class="coming-soon">Coming Soon!</span></div></div></article><a class="project" href="cnc-process-improvement.html"><div class="project-img"><img alt="CNC Process Improvement illustration" src="assets/cnc-fixture.jpg"/></div><div class="project-body"><div><div class="project-meta">May 2026 — Aug 2026</div><h3>CNC Process Improvement</h3><p>Investigated fixture misloading, cutter wear, and dimensional variation in precision CNC production. Reported improvements reduced scrap from 30% to 2.5%, increased tool life from 5 to 16 cycles, and reduced cost per piece from $37.40 to $26.13.</p></div><div class="project-footer"><span class="pill">CNC · Process Optimization</span><span class="arrow">↗</span></div></div></a><a class="project" href="drill-powered-bike.html"><div class="project-img"><img alt="Drill-Powered Bike" src="assets/img-001.jpg"/></div><div class="project-body"><div><div class="project-meta">Sep 2025 — Dec 2025</div><h3>Drill-Powered Bike</h3><p>Designed and manufactured an electric vehicle under $200 and 50 lb with an emphasis on maneuverability. Contributed to steering and drivetrain design, analysis, machining, welding, and troubleshooting.</p></div><div class="project-footer"><span class="pill">CAD · FEA · Manufacturing</span><span class="arrow">↗</span></div></div></a><a class="project" href="precision-xy-translation-adapters.html"><div class="project-img"><img alt="Precision XY Translation Adapters" src="assets/img-018.jpg"/></div><div class="project-body"><div><div class="project-meta">Jun 2025 — Aug 2025</div><h3>Precision XY Translation Adapters</h3><p>Developed a high-precision XY translation adapter to restore compatibility between legacy hardware and VAM printers lacking stage adjustability.</p></div><div class="project-footer"><span class="pill">Precision Design · DFM</span><span class="arrow">↗</span></div></div></a><a class="project" href="optical-lenses.html"><div class="project-img"><img alt="Optical Lenses" src="assets/img-029.jpg"/></div><div class="project-body"><div><div class="project-meta">Jun 2025 — Aug 2025</div><h3>Optical Lenses</h3><p>Owned an R&amp;D project to design, test, and develop a volumetric additive manufacturing process for optical lenses used by augmented reality customers.</p></div><div class="project-footer"><span class="pill">R&amp;D · Optics</span><span class="arrow">↗</span></div></div></a><a class="project" href="cad-modeling-vam-printer.html"><div class="project-img"><img alt="CAD Modeling — VAM Printer" src="assets/img-044.jpg"/></div><div class="project-body"><div><div class="project-meta">Jun 2025 — Aug 2025</div><h3>CAD Modeling — VAM Printer</h3><p>Created a digital model of Manifest Technologies’ Icarus VAM printer to make future modification and testing smoother.</p></div><div class="project-footer"><span class="pill">CAD · Reverse Engineering</span><span class="arrow">↗</span></div></div></a><a class="project" href="formula-sae-oil-starvation.html"><div class="project-img"><img alt="Formula SAE Oil Starvation" src="assets/img-047.jpg"/></div><div class="project-body"><div><div class="project-meta">Jan 2025 — May 2025</div><h3>Formula SAE Oil Starvation</h3><p>Created and tested a new baffle system intended to mitigate oil starvation during high-acceleration periods in a Formula SAE race car.</p></div><div class="project-footer"><span class="pill">Prototyping · Testing</span><span class="arrow">↗</span></div></div></a><a class="project" href="cad-reverse-engineering.html"><div class="project-img"><img alt="CAD Reverse Engineering" src="assets/img-048.jpg" style="object-position:right center"/></div><div class="project-body"><div><div class="project-meta">Feb 2024 — May 2024</div><h3>CAD Reverse Engineering</h3><p>Reverse-engineered a 38-component alarm clock from a physical product using calipers and detailed SolidWorks modeling.</p></div><div class="project-footer"><span class="pill">SolidWorks · Drawings</span><span class="arrow">↗</span></div></div></a><a class="project" href="the-waste-wizard.html"><div class="project-img"><img alt="The Waste Wizard" src="assets/img-054.jpg"/></div><div class="project-body"><div><div class="project-meta">Sep 2023 — Dec 2023</div><h3>The Waste Wizard</h3><p>Built a data-collection device for documenting whether users treated items as trash or recycling, creating a dataset for a future AI sorting system.</p></div><div class="project-footer"><span class="pill">Mechatronics · Manufacturing</span><span class="arrow">↗</span></div></div></a><a class="project" href="cu-energy-club.html"><div class="project-img"><img alt="CU Energy Club" src="assets/img-057.jpg"/></div><div class="project-body"><div><div class="project-meta">Aug 2023 — May 2027</div><h3>CU Energy Club</h3><p>Advisor and former President, Industry Outreach Director, and Officer, connecting students with energy-industry professionals, career opportunities, and educational events.</p></div><div class="project-footer"><span class="pill">Leadership · Outreach</span><span class="arrow">↗</span></div></div></a></div>
+</div>
+</section>
+<section id="internship">
+<div class="section-inner">
+<div class="section-head">
+<div>
+<h2>Industry Experience</h2>
+</div>
+</div>
+<div class="internship-grid" tabindex="0" role="region" aria-label="Scrollable industry experience cards"><article class="intern"><div class="intern-logo"><img alt="Electro-Mechanical Products Inc. logo" src="assets/industry-logos/emp.png" loading="lazy"/></div><div><div class="date">MAY 2026 — AUG 2026</div><h3>Electro-Mechanical Products Inc.</h3><p class="intern-role">CNC Engineering Intern</p><p>During my internship, I gained hands-on experience manufacturing precision components for aerospace and industrial applications with tolerances as tight as ±0.0001 in. I operated 3-axis and 3+2-axis CNC mills, CNC lathes, RoboMill, and manual machining equipment, while developing toolpaths in Mastercam. I worked with aluminum, steel, copper, resin, and engineering plastics, performed quality-control inspections, and interpreted engineering drawings and GD&amp;T requirements. Through machine setup, tooling, workholding, and troubleshooting, I developed a deeper understanding of precision manufacturing and process improvement. Working directly with machinists and engineers showed me how design decisions affect manufacturability, quality, and production efficiency, and strengthened my ability to bridge the gap between engineering drawings and physical hardware through hands-on problem solving.</p><div class="industry-project-links"><span>Related projects</span><a href="cnc-process-improvement.html">CNC Process Improvement ↗</a></div></div></article><article class="intern"><div class="intern-logo"><img alt="Manifest Technologies logo" src="assets/industry-logos/manifest.png" loading="lazy"/></div><div><div class="date">JUN 2025 — APR 2026</div><h3>Manifest Technologies</h3><p class="intern-role">Mechanical Engineering Intern</p><p>At Manifest Technologies, I designed augmented-reality lens prototypes, developed precision hardware for volumetric additive manufacturing (VAM) printers, and improved optical lens performance through iterative testing. Beyond design and experimentation, I managed vendor sourcing to support a reliable and cost-effective supply chain and created technical documentation, reports, and presentations to support engineering decisions.</p><div class="industry-project-links"><span>Related projects</span><a href="precision-xy-translation-adapters.html">Precision XY Translation Adapters ↗</a><a href="optical-lenses.html">Optical Lenses ↗</a><a href="cad-modeling-vam-printer.html">CAD Modeling — VAM Printer ↗</a></div></div></article><article class="intern"><div class="intern-logo"><img alt="Idea Forge logo" src="assets/industry-logos/idea-forge.png" loading="lazy"/></div><div><div class="date">AUG 2023 — MAY 2025</div><h3>Idea Forge</h3><div class="industry-role-detail" style="margin-top:12px;"><div class="date">AUG 2024 — MAY 2025</div><p class="intern-role">Electronics Lab Smith</p><p>As an Electronics Lab Smith, I operated and maintained a fleet of 6+ Prusa 3D printers, managing filament changes, software updates, and troubleshooting to support over six daily prints. I assisted more than 100 students with laser cutting, soldering, and basic electronics, helping them successfully develop their projects. I also taught prototyping and sewing workshops to help students improve their technical skills and project workflows.</p></div><div class="industry-role-detail" style="margin-top:12px;border-top:1px solid rgba(144,96,89,.25);padding-top:12px;"><div class="date">AUG 2023 — AUG 2024</div><p class="intern-role">General Smith</p><p>As a General Smith, I taught prototyping workshops and led more than 15 sewing workshops, helping students develop practical fabrication skills. These hands-on sessions focused on manufacturing techniques, troubleshooting, and efficient project execution, empowering students to become more confident and independent in their work.</p></div></div></article><article class="intern"><div class="intern-logo"><img alt="City of Glendale, Colorado logo" src="assets/industry-logos/glendale.png" loading="lazy"/></div><div><div class="date">JUN 2024 — AUG 2024</div><h3>City of Glendale, Colorado</h3><p class="intern-role">Public Works Intern</p><p>My experience in public works combined construction inspection, engineering drawing reviews, and hands-on equipment maintenance. I supported a parking garage development project by reviewing drawings and performing inspections to ensure design accuracy and regulatory compliance. I also maintained a fleet of 6+ automotive and diesel machines, including city trucks, skid steer loaders, and bucket trucks. Throughout the internship, I gained experience applying engineering safety standards and communicating technical concepts to diverse audiences.</p></div></article><article class="intern"><div class="intern-logo"><img alt="Rocky Mountain Metropolitan Airport logo" src="assets/industry-logos/airport.png" loading="lazy"/></div><div><div class="date">MAY 2022 — AUG 2022</div><h3>Rocky Mountain Metropolitan Airport</h3><p class="intern-role">Intern</p><p>During my airport internship, I supported airfield maintenance, addressed noise complaints, and conducted building, movement-area, and landside inspections to help ensure operational safety and efficiency. This experience introduced me to the unique maintenance requirements of aviation infrastructure and the critical systems and safety standards that support reliable airport operations.</p></div></article><article class="intern"><div class="intern-logo"><img alt="Warren Tech logo" src="assets/industry-logos/warren-tech.png" loading="lazy"/></div><div><div class="date">AUG 2021 — MAY 2022</div><h3>Warren Tech</h3><p class="intern-role">Automotive Technology Student</p><p>While studying automotive technology at Warren Tech, I earned my ASE Maintenance and Light Repair certification with a 4.0 GPA. Through hands-on coursework and direct experience working on customer vehicles, I developed foundational skills in automotive service and repair. The program also strengthened my management skills, professional work habits, and teamwork while providing opportunities to earn entry-level ASE certifications.</p></div></article></div>
+</div>
+</section>
+<section class="projects" id="personal">
+<div class="section-inner"><div class="section-head"><div><h2><a href="personal.html" aria-label="Open Personal gallery">Personal</a></h2><p class="section-note personal-blurb">Check out some of my hobbies, creations, and the things I do for fun!</p></div></div><div class="personal-preview"><a href="personal.html" aria-label="View Two embroidered fish on black fabric in Personal gallery" style="--preview-ratio: 1.333333"><img src="assets/personal-1-3.webp" alt="Two embroidered fish on black fabric" width="2048" height="1536" loading="lazy"></a><a href="personal.html" aria-label="View At the volunteer construction site in Personal gallery" style="--preview-ratio: 1.333333"><img src="assets/personal-3-2.webp" alt="At the volunteer construction site" width="2048" height="1536" loading="lazy"></a><a href="personal.html" aria-label="View Heart-shaped sand-cast metal part in Personal gallery" style="--preview-ratio: 1.154453"><img src="assets/personal-4-1.webp" alt="Heart-shaped sand-cast metal part" width="2048" height="1774" loading="lazy"></a><a href="personal.html" aria-label="View Blue-lit cluster of bubbles in Personal gallery" style="--preview-ratio: 1.276667"><img src="assets/personal-6-3.webp" alt="Blue-lit cluster of bubbles" width="1149" height="900" loading="lazy"></a></div></div>
+</section>
+<section id="play"><div class="section-inner"><div class="section-head"><div><div class="section-kicker">Bonus mission</div><h2>Lunar Lander</h2></div></div><iframe id="landerFrame" loading="lazy" src="lander.html?embed=1" style="display:block;width:100%;height:540px;border:0;border-radius:16px" title="Lunar Lander"></iframe></div></section><section class="contact" id="contact">
+<svg class="contact-rocket" aria-hidden="true" focusable="false" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+<g fill="#F8E1C0" opacity=".65"><circle cx="38" cy="290" r="29"/><circle cx="84" cy="302" r="38"/><circle cx="132" cy="310" r="33"/><circle cx="12" cy="316" r="24"/><circle cx="60" cy="265" r="18"/></g>
+<g transform="translate(48 8) rotate(23 120 160)" stroke="#200D27" stroke-width="3.5" stroke-linejoin="round">
+<g class="rocket-flame"><path d="M104 161 Q91 196 120 255 Q149 196 136 161Z" fill="#F8E1C0"/><path d="M113 166 Q104 190 120 221 Q136 190 127 166Z" fill="#E57025" stroke="none"/></g>
+<path d="M98 119 Q72 134 74 173 L101 155 M142 119 Q168 134 166 173 L139 155" fill="#79558F"/>
+<path d="M101 151 L139 151 L135 165 L105 165Z" fill="#542F4D"/>
+<path d="M120 34 C89 62 88 112 101 152 L139 152 C152 112 151 62 120 34Z" fill="#F8E1C0"/>
+<path d="M120 34 Q101 52 96 76 Q120 84 144 76 Q139 52 120 34Z" fill="#542F4D"/>
+<circle cx="120" cy="104" r="15" fill="#204E4A"/><circle cx="116" cy="100" r="4" fill="#F8E1C0" stroke="none"/>
+</g></svg>
+<div class="section-inner">
+<div class="contact-card">
+<div>
+<h2>Want to<br/>Learn More?</h2>
+<p>Let's discover how I could be a good fit for your team!</p>
+</div>
+<div class="contact-links">
+<a href="assets/Shae_Roozing_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+<a href="mailto:shae.roozing@colorado.edu">Email ↗</a>
+<a href="https://www.linkedin.com/in/shae-roozing/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>© <span data-current-year>2026</span> Shae Roozing · Mechanical Engineering Portfolio</footer>
+<script>const gallery=document.getElementById('projectGrid'),panel=document.getElementById('spacePanel'),frame=document.getElementById('spaceFrame'),a=document.getElementById('galleryChoice'),b=document.getElementById('spaceChoice');function choose(game){gallery.hidden=game;panel.hidden=!game;a.setAttribute('aria-pressed',!game);b.setAttribute('aria-pressed',game);if(game&&!frame.getAttribute('src'))frame.src='workshop.html?embed=1';if(!game&&frame.contentWindow)frame.contentWindow.postMessage('pause-explorer','*');}a.onclick=()=>{choose(false);try{sessionStorage.setItem('shae-view-v5','gallery')}catch(e){}};b.onclick=()=>{choose(true);try{sessionStorage.setItem('shae-view-v5','game')}catch(e){}};try{if(sessionStorage.getItem('shae-view-v5')==='game')choose(true)}catch(e){}</script><script>window.addEventListener('message',event=>{const frame=document.getElementById('landerFrame');if(event.source===frame.contentWindow&&event.data?.type==='shae-lander-size'&&Number.isFinite(event.data.height)){frame.style.height=Math.max(100,Math.min(1500,event.data.height))+'px';}});</script><script>window.addEventListener('message',event=>{const f=document.getElementById('spaceFrame');if(event.source===f.contentWindow&&event.data?.type==='shae-explorer-size'&&Number.isFinite(event.data.height)&&event.data.height>50){f.style.height=Math.min(1800,event.data.height)+'px';}});</script><script>
+(() => {
+  const list = document.querySelector('#internship .internship-grid');
+  if (!list) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let stopped = false, visible = false, last = 0, position = 0, frame = 0, expected = list.scrollTop;
+  const stop = () => { stopped = true; cancelAnimationFrame(frame); };
+  // Any deliberate interaction hands control to the visitor permanently.
+  for (const event of ['wheel', 'pointerdown', 'touchstart', 'focusin', 'keydown']) {
+    list.addEventListener(event, stop, {passive: true});
+  }
+  // Also catch native scrollbar movement (including browsers that do not
+  // dispatch pointer events for scrollbar chrome).
+  list.addEventListener('scroll', () => {
+    if (Math.abs(list.scrollTop - expected) > 1) stop();
+  }, {passive: true});
+  const tick = now => {
+    if (stopped || motion.matches) return;
+    const dt = last ? Math.min(now - last, 50) : 0;
+    last = now;
+    const end = Math.max(0, list.scrollHeight - list.clientHeight);
+    if (visible && !document.hidden && end > 0) {
+      position = Math.min(end, position + dt * 0.024);
+      expected = Math.round(position);
+      list.scrollTop = expected;
+      expected = list.scrollTop;
+    }
+    frame = requestAnimationFrame(tick);
+  };
+  position = list.scrollTop;
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    last = 0;
+  }, {threshold: 0.25}).observe(list);
+  if (motion.matches) return;
+  motion.addEventListener('change', e => { if (e.matches) stop(); });
+  frame = requestAnimationFrame(tick);
+})();
+</script><script src="site-year.js"></script><script>
+(() => { const slides=[...document.querySelectorAll('.hero-slide')]; const motion=matchMedia('(prefers-reduced-motion: reduce)'); let i=0,timer; function configure(){clearInterval(timer);if(!motion.matches)timer=setInterval(()=>{slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active');},3000);} configure();motion.addEventListener('change',configure); })();
+</script></body>
+</html>

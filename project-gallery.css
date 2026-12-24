@@ -1,0 +1,23 @@
+
+/* Justified project photographs: no cards, padding, or cropping. */
+.detail .justified-gallery {display:flex;flex-direction:column;gap:10px;width:100%;margin:0;align-items:stretch;}
+.detail .justified-gallery .gallery-row {display:flex;gap:10px;align-items:flex-start;width:100%;min-width:0;}
+.detail .justified-gallery .gallery-item {display:block;flex:var(--ratio) 1 0%;min-width:0;width:auto;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;}
+.detail .justified-gallery .gallery-item img {display:block;width:100%;height:auto;max-height:none;aspect-ratio:var(--ratio);object-fit:contain;background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none;}
+.detail .justified-gallery .gallery-item figcaption {margin:8px 0 0;}
+.detail .justified-gallery .gallery-item:focus-visible {outline:3px solid var(--orange);outline-offset:3px;}
+@media(max-width:600px){.detail .justified-gallery,.detail .justified-gallery .gallery-row{gap:6px;}}
+
+
+/* Gallery review: proportional rows, thin inset borders, and approved fixed rows. */
+.detail .justified-gallery .gallery-item img{outline:2px solid #200d27;outline-offset:-2px;}
+.detail .justified-gallery[data-fixed-row] .gallery-row{align-items:flex-start;}
+.detail .source-figure.side-caption{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;}
+.detail .source-figure.side-caption figcaption{margin:0;}
+.detail .project-pagination{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding:24px 0 0;margin:44px 0 0;}
+.detail .project-pagination a{display:flex;align-items:center;gap:12px;font-weight:750;color:#200d27;text-decoration:none;line-height:1.4;}
+.detail .project-pagination a:hover,.detail .project-pagination a:focus-visible{color:#b85b12;}
+.detail .project-pagination .newer{grid-column:1;justify-self:start;}
+.detail .project-pagination .older{grid-column:2;justify-self:end;text-align:right;}
+.detail .project-pagination .project-arrow{font-size:1.65rem;line-height:1;flex-shrink:0;}
+@media(max-width:600px){.detail .source-figure.side-caption{grid-template-columns:1fr;gap:10px;}.detail .project-pagination{gap:12px;}.detail .project-pagination a{font-size:.88rem;gap:6px;}}
